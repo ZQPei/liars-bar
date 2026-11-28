@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="room-server" content="">
+  <meta name="theme-color" content="#140f0c">
+  <meta name="description" content="骗子酒馆（Liar's Bar）2–6 人扑克吹牛与左轮轮盘心理博弈游戏，支持微信扫码好友联机、恶魔牌模式、单人酒馆 AI 对战、每日战绩统计与历史战报复盘。">
+  <title>骗子酒馆 · Liar's Bar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d130f'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23eba948' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='20' r='4' fill='%23eb4656'/%3E%3Ccircle cx='42' cy='26' r='4' fill='%234b382d'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%234b382d'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%234b382d'/%3E%3Ccircle cx='22' cy='38' r='4' fill='%234b382d'/%3E%3Ccircle cx='22' cy='26' r='4' fill='%234b382d'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      const key = 'play-hub-theme';
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brand-home" title="返回首页">
+        <svg class="brand-crest" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="18" cy="10" r="2.7" fill="var(--danger)"/>
+          <circle cx="25" cy="14" r="2.7" fill="currentColor" opacity="0.5"/>
+          <circle cx="25" cy="22" r="2.7" fill="currentColor" opacity="0.5"/>
+          <circle cx="18" cy="26" r="2.7" fill="currentColor" opacity="0.5"/>
+          <circle cx="11" cy="22" r="2.7" fill="currentColor" opacity="0.5"/>
+          <circle cx="11" cy="14" r="2.7" fill="currentColor" opacity="0.5"/>
+          <circle cx="18" cy="18" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <strong>骗子酒馆</strong>
+          <small>LIAR'S BAR</small>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn room-pill" id="topbar-room-btn" hidden></button>
+        <button type="button" class="pill-btn" id="sound-btn" aria-pressed="true" title="开关酒馆音效">音效:开</button>
+        <button type="button" class="pill-btn" id="stats-btn">战绩</button>
+        <button type="button" class="pill-btn" id="rules-btn">规则</button>
+        <button type="button" class="pill-btn" id="theme-btn" aria-pressed="false" title="切换深浅色主题">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container" aria-live="polite"></main>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
